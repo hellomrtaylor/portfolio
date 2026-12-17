@@ -961,3 +961,19 @@ body[class*="project-"] .brand-tabs button:hover { background: var(--project-tin
 .did.lead .flow li { display: block; padding-block: 0.625rem; }
 .did.lead .flow li small { display: inline; margin: 0 0 0 0.375rem; }
 @media (max-width: 52rem) { .did.lead .flow li { padding-block: 0.75rem; } }
+
+/* CV page: the case study hero and chapter grid, with roles and dates */
+.hero.cv-hero h1 { font-size: clamp(1.875rem, 1.075rem + 3.6vw, 4rem); max-width: 24ch; }
+.hero.cv-hero { padding-bottom: round(clamp(1.5rem, 4vw, 2.5rem), 8px); }
+.cv-chapter { padding: 0; border-bottom: 0; }
+.cv-chapter .chapter-grid { padding: round(clamp(2.5rem, 6vw, 4rem), 8px) 0; border-bottom: 1px solid var(--line); }
+.cv-hero + .cv-chapter .chapter-grid { padding-top: round(clamp(1.5rem, 4vw, 2.5rem), 8px); }
+.cv-chapter:has(+ .contact) .chapter-grid { border-bottom: 0; }
+.cv-roles { display: grid; gap: round(clamp(2rem, 5vw, 3rem), 8px); }
+.cv-role h3 { font-family: var(--sans); font-size: 1.125rem; line-height: 1.5rem; font-weight: 700; margin: 0 0 0.75rem; display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 0.25rem 1rem; }
+.cv-dates { font-size: 0.875rem; line-height: 1.5rem; font-weight: 400; color: var(--muted); white-space: nowrap; }
+.cv-role ul li + li, .cv-list li + li { margin-top: 0.5rem; }
+.cv-role a { color: inherit; text-decoration: underline; text-decoration-color: var(--line); text-underline-offset: 3px; }
+.cv-role a:hover { text-decoration-color: currentColor; }
+.cv-list { list-style: none; padding: 0 !important; }
+.cv-list .cv-dates { margin-left: 0.5rem; }
