@@ -906,3 +906,23 @@ body[class*="project-"] .brand-tabs button:hover { background: var(--project-tin
   }
   .rv:not(.rv-done) :is(main > section:not(.hero, .cs-hero), .hero > .wrap > *, .cs-hero > .wrap > *, .pager, .contact).in { opacity: 1; transform: none; }
 }
+
+/* A smaller gallery row, for a progression that supports the main visual rather than competing with it */
+.gallery.small { --gh: clamp(13rem, 22vw, 17rem); }
+/* Screens that open larger: a zoom-in cursor, and a slight lift on hover */
+.shot.zoom { display: block; cursor: zoom-in; transition: transform 0.2s ease; }
+@media (hover: hover) { .shot.zoom:hover { transform: translateY(-3px); } }
+.gallery-track.dragging .shot.zoom { cursor: grabbing; }
+
+/* Lightbox: the full screen, scrolled top to bottom, with previous, next and close */
+.lightbox { width: 100vw; height: 100dvh; max-width: none; max-height: none; margin: 0; padding: 0; border: 0; background: color-mix(in srgb, #111111 96%, transparent); color: #ffffff; overflow: auto; overscroll-behavior: contain; }
+.lightbox::backdrop { background: transparent; }
+.lightbox figure { margin: 0 auto; padding: 4.5rem max(16px, env(safe-area-inset-right, 0px)) 6rem max(16px, env(safe-area-inset-left, 0px)); width: min(100%, 60rem); display: grid; gap: 1rem; }
+.lightbox img { width: 100%; height: auto; border-radius: var(--radius-lg); background: #ffffff; }
+.lightbox figcaption { font-size: 0.875rem; line-height: 1.5rem; color: #dddddd; text-align: center; }
+.lightbox-bar { position: fixed; z-index: 2; display: flex; gap: 0.5rem; }
+.lightbox-bar.top { top: calc(1rem + env(safe-area-inset-top, 0px)); right: max(1rem, env(safe-area-inset-right, 0px)); }
+.lightbox-bar.bottom { bottom: calc(1rem + env(safe-area-inset-bottom, 0px)); left: 50%; transform: translateX(-50%); align-items: center; padding: 0.375rem; border-radius: 999px; background: #222222; box-shadow: 0 4px 16px rgba(0, 0, 0, 0.4); }
+.lightbox button { width: 2.75rem; height: 2.75rem; border-radius: 50%; border: 0; background: #ffffff; color: #111111; cursor: pointer; display: grid; place-items: center; font: 600 1.25rem/1 var(--sans); }
+.lightbox button:disabled { opacity: 0.3; cursor: default; }
+.lightbox .count { min-width: 4rem; text-align: center; font-size: 0.875rem; color: #ffffff; }

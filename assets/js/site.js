@@ -175,13 +175,13 @@ document.querySelectorAll('[data-gallery]').forEach((g) => {
   track.addEventListener('pointerdown', (e) => {
     if (e.pointerType !== 'mouse' || e.button !== 0) return;
     startX = e.clientX; startLeft = track.scrollLeft; moved = false;
-    track.setPointerCapture(e.pointerId);
     track.classList.add('dragging');
   });
   track.addEventListener('pointermove', (e) => {
     if (!track.classList.contains('dragging')) return;
     const dx = e.clientX - startX;
-    if (Math.abs(dx) > 3) moved = true;
+    // capture the pointer only once it's a real drag, so a plain click still reaches a screen link
+    if (!moved && Math.abs(dx) > 3) { moved = true; track.setPointerCapture(e.pointerId); }
     track.scrollLeft = startLeft - dx;
   });
   const end = (e) => {
@@ -237,3 +237,54 @@ if (document.documentElement.classList.contains('rv')) {
   }, { threshold: 0.01 });
   document.querySelectorAll(RV).forEach((el) => io.observe(el));
 }
+
+// Screens marked data-zoom open in a lightbox; previous and next move within the same group
+(() => {
+  const groups = document.querySelectorAll('[data-zoom-group]');
+  if (!groups.length || typeof HTMLDialogElement !== 'function') return;
+  const box = document.createElement('dialog');
+  box.className = 'lightbox';
+  box.setAttribute('aria-label', 'Enlarged screen');
+  box.innerHTML = '<div class="lightbox-bar top"><button type="button" class="close" aria-label="Close">&times;</button></div>'
+    + '<figure><img alt=""><figcaption></figcaption></figure>'
+    + '<div class="lightbox-bar bottom"><button type="button" class="prev" aria-label="Previous screen">&larr;</button><span class="count" aria-live="polite"></span><button type="button" class="next" aria-label="Next screen">&rarr;</button></div>';
+  document.body.append(box);
+  const img = box.querySelector('img');
+  const cap = box.querySelector('figcaption');
+  const count = box.querySelector('.count');
+  const prev = box.querySelector('.prev');
+  const next = box.querySelector('.next');
+  let items = [], index = 0, opener = null;
+  const show = (i) => {
+    index = i;
+    const a = items[i];
+    const thumb = a.querySelector('img');
+    img.src = a.getAttribute('href');
+    img.alt = thumb ? thumb.alt : '';
+    const fig = a.closest('figure');
+    const c = fig && fig.querySelector('figcaption');
+    cap.textContent = c ? c.textContent : '';
+    count.textContent = (i + 1) + ' of ' + items.length;
+    prev.disabled = i === 0;
+    next.disabled = i === items.length - 1;
+    box.scrollTop = 0;
+  };
+  groups.forEach((g) => {
+    const links = [...g.querySelectorAll('[data-zoom]')];
+    links.forEach((a, i) => a.addEventListener('click', (e) => {
+      e.preventDefault();
+      items = links; opener = a;
+      show(i);
+      box.showModal();
+    }));
+  });
+  prev.addEventListener('click', () => index > 0 && show(index - 1));
+  next.addEventListener('click', () => index < items.length - 1 && show(index + 1));
+  box.querySelector('.close').addEventListener('click', () => box.close());
+  box.addEventListener('click', (e) => { if (e.target === box || e.target.tagName === 'FIGURE') box.close(); });
+  box.addEventListener('keydown', (e) => {
+    if (e.key === 'ArrowLeft') prev.click();
+    if (e.key === 'ArrowRight') next.click();
+  });
+  box.addEventListener('close', () => { img.removeAttribute('src'); if (opener) opener.focus({ preventScroll: true }); });
+})();
