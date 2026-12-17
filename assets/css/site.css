@@ -957,3 +957,7 @@ body[class*="project-"] .brand-tabs button:hover { background: var(--project-tin
   [class*="project-"] .did.lead .flow li:hover { background: color-mix(in srgb, var(--project) 88%, transparent); color: var(--on-project); box-shadow: inset 0 1px 0 rgba(255,255,255,0.3), 0 10px 30px -14px color-mix(in srgb, var(--chocolate-100) 45%, transparent); }
   [class*="project-"] .did.lead .flow li:hover small { color: inherit; opacity: 0.85; }
 }
+/* step name and detail on one line, to keep the card short */
+.did.lead .flow li { display: block; padding-block: 0.625rem; }
+.did.lead .flow li small { display: inline; margin: 0 0 0 0.375rem; }
+@media (max-width: 52rem) { .did.lead .flow li { padding-block: 0.75rem; } }
