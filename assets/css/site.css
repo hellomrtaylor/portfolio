@@ -600,6 +600,18 @@ figcaption.cap { font-size: 0.75rem; color: var(--muted); margin-top: 0.5rem; ma
 .example .typed { color: var(--project-ink, var(--project, var(--muted))); font-weight: 700; letter-spacing: 1px; text-transform: uppercase; }
 .example .example-car { margin: 0; font-weight: 600; font-size: 1rem; line-height: 1.5rem; }
 .example ul { margin: 0; padding-left: 1.25rem; display: grid; gap: 0.5rem; font-size: 0.875rem; line-height: 1.5rem; color: var(--muted); }
+/* The example beside the screen it describes: numbered pins on the screenshot match the numbered points */
+.example-fig { display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr); gap: 1.5rem round(clamp(2rem, 5vw, 4rem), 8px); align-items: center; margin: 0; }
+.example-fig .example { margin-top: 0; max-width: none; }
+.example-fig .cap { grid-column: 1 / -1; }
+.example-shot { position: relative; }
+.example-shot img { width: 100%; height: auto; }
+.pin, .example ol li::before { display: grid; place-items: center; width: 1.75rem; height: 1.75rem; border-radius: 50%; background: var(--project, var(--fg)); color: var(--on-project, var(--bg)); font-size: 0.875rem; line-height: 1; font-weight: 700; }
+.pin { position: absolute; transform: translate(-50%, -50%); box-shadow: 0 0 0 3px var(--bg); }
+.example ol { margin: 0; padding: 0; list-style: none; counter-reset: pin; display: grid; gap: 0.75rem; font-size: 0.875rem; line-height: 1.5rem; color: var(--muted); }
+.example ol li { counter-increment: pin; display: grid; grid-template-columns: 1.75rem minmax(0, 1fr); gap: 0.75rem; align-items: start; }
+.example ol li::before { content: counter(pin); margin-top: -0.125rem; }
+@media (max-width: 52rem) { .example-fig { grid-template-columns: 1fr; } .pin { width: 1.25rem; height: 1.25rem; font-size: 0.75rem; box-shadow: 0 0 0 2px var(--bg); } }
 
 /* Key decision: a white panel with a thick rule in the case study's colour, spanning the
    chapter. The dilemma as a question on the left, the answer on the right */
