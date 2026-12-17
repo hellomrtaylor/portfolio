@@ -950,3 +950,10 @@ body[class*="project-"] .brand-tabs button:hover { background: var(--project-tin
   .did-a, .did.lead { grid-template-columns: minmax(0, 1fr); }
   .did.lead .flow { grid-column: 1; grid-row: auto; margin-top: 1rem; }
 }
+/* Contribution steps: all alike at rest, each takes the project colour on hover */
+.did.lead .flow li { transition: background-color 0.2s ease, color 0.2s ease, box-shadow 0.2s ease; }
+.did.lead .flow li small { transition: color 0.2s ease; }
+@media (hover: hover) {
+  [class*="project-"] .did.lead .flow li:hover { background: color-mix(in srgb, var(--project) 88%, transparent); color: var(--on-project); box-shadow: inset 0 1px 0 rgba(255,255,255,0.3), 0 10px 30px -14px color-mix(in srgb, var(--chocolate-100) 45%, transparent); }
+  [class*="project-"] .did.lead .flow li:hover small { color: inherit; opacity: 0.85; }
+}
