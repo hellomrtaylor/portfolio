@@ -246,11 +246,12 @@ if (document.documentElement.classList.contains('rv')) {
   box.className = 'lightbox';
   box.setAttribute('aria-label', 'Enlarged screen');
   box.innerHTML = '<div class="lightbox-bar top"><button type="button" class="close" aria-label="Close">&times;</button></div>'
-    + '<figure><img alt=""><figcaption></figcaption></figure>'
-    + '<div class="lightbox-bar bottom"><button type="button" class="prev" aria-label="Previous screen">&larr;</button><span class="count" aria-live="polite"></span><button type="button" class="next" aria-label="Next screen">&rarr;</button></div>';
+    + '<figure><img alt=""></figure>'
+    + '<div class="lightbox-foot"><p class="lightbox-cap" aria-live="polite"></p>'
+    + '<div class="lightbox-bar bottom"><button type="button" class="prev" aria-label="Previous screen">&larr;</button><span class="count"></span><button type="button" class="next" aria-label="Next screen">&rarr;</button></div></div>';
   document.body.append(box);
   const img = box.querySelector('img');
-  const cap = box.querySelector('figcaption');
+  const cap = box.querySelector('.lightbox-cap');
   const count = box.querySelector('.count');
   const prev = box.querySelector('.prev');
   const next = box.querySelector('.next');
