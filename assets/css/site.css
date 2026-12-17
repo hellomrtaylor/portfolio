@@ -935,3 +935,18 @@ body[class*="project-"] .brand-tabs button:hover { background: var(--project-tin
 .modal-grid-items { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.5rem 1rem; align-items: center; }
 .modal-grid-items img { width: 100%; height: auto; }
 @media (max-width: 52rem) { .modal-grid-items { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+
+/* What I did: numbered cards. The first runs full width with the contribution steps beside it */
+.did-a { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; }
+.did { background: #ffffff; border-radius: var(--radius-lg); padding: round(clamp(1.25rem, 3vw, 2rem), 8px); display: grid; gap: 0.5rem; align-content: start; }
+.did h3 { font-family: var(--sans); font-size: 1.125rem; line-height: 1.5rem; font-weight: 700; margin: 0; }
+.did p { margin: 0; color: var(--muted); }
+.did-n { display: grid; place-items: center; width: 1.75rem; height: 1.75rem; border-radius: 50%; background: var(--project, var(--fg)); color: var(--on-project, var(--bg)); font-size: 0.875rem; font-weight: 700; line-height: 1; margin-bottom: 0.5rem; }
+.did.lead { grid-column: 1 / -1; grid-template-columns: minmax(0, 0.8fr) minmax(0, 2fr); grid-template-rows: auto auto 1fr; column-gap: round(clamp(1.5rem, 4vw, 3rem), 8px); }
+.did.lead .flow { grid-column: 2; grid-row: 1 / span 3; align-self: center; }
+.did.lead .flow li { background: var(--fill); grid-template-columns: minmax(0, 1fr); }
+.did.lead .flow li small { grid-column: 1; }
+@media (max-width: 52rem) {
+  .did-a, .did.lead { grid-template-columns: minmax(0, 1fr); }
+  .did.lead .flow { grid-column: 1; grid-row: auto; margin-top: 1rem; }
+}
