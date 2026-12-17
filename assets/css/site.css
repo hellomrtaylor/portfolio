@@ -549,8 +549,9 @@ figcaption.cap { font-size: 0.75rem; color: var(--muted); margin-top: 0.5rem; ma
 .cs-hero h1 { margin-bottom: 1rem; }
 .cs-hero .lede { margin: 0; max-width: 40rem; }
 .cs-meta { max-width: none; margin: 1rem 0 0; font-size: 0.875rem; line-height: 1.5rem; opacity: 0.8; }
-/* The fast track: problem, my part, key decision and result, read left to right. Each links to its chapter. */
-.summary { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)) minmax(0, 1.15fr); margin-top: round(clamp(2rem, 4vw, 2.5rem), 8px); background: var(--bg); color: var(--chocolate-100); border-radius: var(--radius-lg); overflow: hidden; }
+/* The fast track: problem, my part and result, read left to right under the hero image. Each links to its chapter. */
+.cs-summary { padding-top: round(clamp(2.5rem, 6vw, 4rem), 8px); }
+.summary { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)) minmax(0, 1.15fr); background: var(--bg); color: var(--chocolate-100); border: 1px solid var(--line); border-radius: var(--radius-lg); overflow: hidden; }
 .summary-item { display: grid; gap: 0.5rem; align-content: start; padding: 1.25rem 1.5rem 1.5rem; color: inherit; text-decoration: none; border-left: 1px solid var(--line); font-size: 0.875rem; line-height: 1.25rem; }
 .summary-item:first-child { border-left: 0; }
 .summary-item:hover .summary-text { text-decoration: underline; text-underline-offset: 3px; }
@@ -562,12 +563,9 @@ figcaption.cap { font-size: 0.75rem; color: var(--muted); margin-top: 0.5rem; ma
 .cs-hero .hero-shot { margin-top: round(clamp(2rem, 5vw, 3rem), 8px); margin-bottom: -1px; }
 .cs-hero .hero-shot .shot { border-radius: var(--radius-lg) var(--radius-lg) 0 0; aspect-ratio: 16 / 8; }
 @media (max-width: 52rem) {
-  .summary { grid-template-columns: 1fr 1fr; }
-  .summary-item:nth-child(3) { border-left: 0; }
-  .summary-item:nth-child(n+3) { border-top: 1px solid var(--line); }
   .cs-hero .hero-shot .shot { aspect-ratio: 4 / 3; }
 }
-@media (max-width: 30rem) {
+@media (max-width: 40rem) {
   .summary { grid-template-columns: 1fr; }
   .summary-item { border-left: 0; border-top: 1px solid var(--line); }
   .summary-item:first-child { border-top: 0; }
@@ -616,7 +614,7 @@ figcaption.cap { font-size: 0.75rem; color: var(--muted); margin-top: 0.5rem; ma
 .decision-q { font-family: var(--serif); font-weight: 400; font-size: clamp(1.6rem, 1.3rem + 1.2vw, 2.2rem); line-height: 1.05; line-height: round(1.05em, 8px); margin: 0; padding-bottom: 1.5rem; border-bottom: 2px solid var(--project, var(--fg)); text-wrap: balance; color: var(--fg); }
 .decision-q em { font-style: italic; color: var(--project-ink, var(--project, var(--fg))); }
 .decision-cols { display: grid; gap: 1.5rem; align-content: start; }
-.decision p { margin: 0; max-width: none; font-size: 0.875rem; line-height: 1.5rem; }
+.decision p { margin: 0; max-width: none; }
 .figs > .decision { margin-block: round(clamp(2.5rem, 6vw, 4rem), 8px); } /* between images, it needs a little more air than the image gap */
 @media (max-width: 52rem) { .decision { grid-template-columns: 1fr; } }
 
