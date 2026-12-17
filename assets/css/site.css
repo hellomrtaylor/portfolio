@@ -929,3 +929,9 @@ body[class*="project-"] .brand-tabs button:hover { background: var(--project-tin
 .lightbox button { width: 2.75rem; height: 2.75rem; border-radius: 50%; border: 0; background: #ffffff; color: #111111; cursor: pointer; display: grid; place-items: center; font: 600 1.25rem/1 var(--sans); }
 .lightbox button:disabled { opacity: 0.3; cursor: default; }
 .lightbox .count { min-width: 4rem; text-align: center; font-size: 0.875rem; color: #ffffff; }
+
+/* Six versions of the same component, side by side: the inconsistency is the point */
+.modal-grid { margin: 0; display: grid; gap: 1rem; }
+.modal-grid-items { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.5rem 1rem; align-items: center; }
+.modal-grid-items img { width: 100%; height: auto; }
+@media (max-width: 52rem) { .modal-grid-items { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
