@@ -20,7 +20,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:ital,wght@0,400..700;1,400..700&family=Instrument+Serif:ital@0;1&display=swap">
 <script>if(!matchMedia("(prefers-reduced-motion: reduce)").matches){document.documentElement.classList.add("rv");setTimeout(function(){if(!window.__rv)document.documentElement.classList.add("rv-done")},2500)}</script>
-<link rel="stylesheet" href="../../assets/css/site.css?v=23ee8983">
+<link rel="stylesheet" href="../../assets/css/site.css?v=b1d38630">
 </head>
 <body class="project-2">
 <a class="skip" href="#main">Skip to content</a>
@@ -56,15 +56,19 @@
         <h1 class="display">Dealer Pricing Insights</h1>
         <p class="lede">A pricing tool for car dealers that became our most-used dealer insight in Germany and Italy.</p>
     <p class="cs-meta">Principal Product Designer · AutoScout24 · Launched 2024 · Team: PM, engineers, research, content</p>
-    <div class="summary" role="list" aria-label="Summary">
-      <a class="summary-item" role="listitem" href="#problem"><span class="summary-label">The problem</span><span class="summary-text">Dealers spent hours searching marketplaces to price against their rivals by eye.</span></a>
-      <a class="summary-item" role="listitem" href="#design"><span class="summary-label">My part</span><span class="summary-text">Led research and design, and built the comparison into the stock list.</span></a>
-      <a class="summary-item" role="listitem" href="#decision"><span class="summary-label">Key decision</span><span class="summary-text">Dropped leadership’s market trends for the listing-level comparison dealers needed.</span></a>
-      <a class="summary-item summary-result" role="listitem" href="#impact"><span class="summary-label">Result</span><b>No. 1</b><span class="summary-text">feature in our suite of insight tools for dealers, in Germany and Italy within six months</span></a>
-    </div>
     <div class="hero-shot"><div class="shot natural" style="--ar: 2000 / 1000">
   <img src="../../assets/img/competitive-insights/hero.webp" srcset="../../assets/img/competitive-insights/hero-1120.webp 1120w, ../../assets/img/competitive-insights/hero.webp 2000w" sizes="(max-width: 76rem) 100vw, 1120px" width="2000" height="1000" alt="Pricing insights in the dealer inventory list: a ranked table of competing listings with marketing package, registration date, mileage, days online and price, a price development tooltip showing two reductions, and side panels comparing equipment and last week's searches, clicks, leads and favourites against the competitor average.">
 </div></div>
+  </div>
+</section>
+
+<section class="cs-summary" aria-label="Summary">
+  <div class="wrap">
+    <div class="summary" role="list">
+      <a class="summary-item" role="listitem" href="#problem"><span class="summary-label">The problem</span><span class="summary-text">Dealers spent hours searching marketplaces to price against their rivals by eye.</span></a>
+      <a class="summary-item" role="listitem" href="#design"><span class="summary-label">My part</span><span class="summary-text">Led research and design, and built the comparison into the stock list.</span></a>
+      <a class="summary-item summary-result" role="listitem" href="#impact"><span class="summary-label">Result</span><b>No. 1</b><span class="summary-text">feature in our suite of insight tools for dealers, in Germany and Italy within six months</span></a>
+    </div>
   </div>
 </section>
 
@@ -101,7 +105,6 @@
 <li>Decide<small>Judge whether a price drop is needed</small></li>
 <li>Adjust the price<small>Go back to their own tools and change it, if needed</small></li>
 </ol>
-          <figcaption class="cap">How dealers priced a car: hours of searching, then a gut-feel call.</figcaption>
         </figure>
       </div>
       <figure class="chapter-fig"><div class="shot natural" style="--ar: 480 / 324">
@@ -122,38 +125,75 @@
 </section>
 <section class="chapter" id="design" aria-labelledby="design-h">
   <div class="wrap">
-    <div class="chapter-grid with-fig">
+    <div class="chapter-grid">
       <div>
         <span class="chapter-label">Chapter 3. Design</span>
         <h2 id="design-h">Competition, where they work</h2>
-        <div class="example">
-          <span class="typed">An example: pricing one car</span>
-          <p class="example-car">2018 BMW 530i Touring, listed at &euro;31,900</p>
-          <ul>
-            <li>Ranks 19th of 26 against the cars buyers also viewed, &euro;1,900 above average</li>
-            <li>28,000&nbsp;km less than average, so fairly priced for its mileage</li>
-            <li>A missing head-up display explains why it isn&rsquo;t higher</li>
-            <li>Dealers can make the whole call at a glance</li>
-          </ul>
-        </div>
       </div>
       <div class="body">
 <p>I turned these insights into ideas and built alignment through workshops with the product team. When we tested the prototype with dealers in Germany, Italy and Belgium, they found it tackled an important problem, but switching between their stock list and the competition view was a hassle. So I built it right into the stock list, a click away from any car.</p>
 <p>Rather than ask dealers to pick their rivals, we defined the competition from buyer behaviour: the cars people browsing that listing also looked at, filtered to the same make and model, locally. To make that set credible, we showed how it was built on screen, listed the actual cars rather than just averages, and placed the dealer&rsquo;s own listing among them.</p>
 <p>After the initial launch, I designed a follow-up that let dealers refine their competition even further, narrowing it to cars closer in mileage and age. 72% of the dealers who opened the filter saved a refined set, showing really strong engagement.</p>
       </div>
-      <figure class="chapter-fig"><div class="shot natural" style="--ar: 1100 / 690">
-        <img src="../../assets/img/competitive-insights/iterations.webp" srcset="../../assets/img/competitive-insights/iterations-550.webp 550w, ../../assets/img/competitive-insights/iterations.webp 1100w" sizes="(max-width: 52rem) 100vw, 410px" width="1100" height="690" loading="lazy" alt="Two prototype iterations side by side. Left: a full Compare your vehicle page with automatic filters, market averages, equipment and performance cards, and a table of similar listings. Right: a leaner competitive intelligence panel inside the listing page, with total listings, median price, performance, equipment differences and marketing tools.">
-      </div><figcaption class="cap">Early concepts, refined with dealer feedback.</figcaption></figure>
     </div>
-<div class="figs-wrap"><figure><div class="shot natural" style="--ar: 2240 / 1378">
+<div class="figs-wrap"><div class="figs">
+<div class="gallery small" data-gallery data-zoom-group>
+<div class="gallery-track" tabindex="0" role="region" aria-label="From early concepts to the final product">
+<figure class="gallery-item">
+  <div class="gallery-shots">
+    <a class="shot natural zoom" href="../../assets/img/competitive-insights/concept-1.webp" data-zoom style="--ar: 1177 / 1952"><img src="../../assets/img/competitive-insights/concept-1-thumb.webp" width="289" height="480" loading="lazy" alt="Early concept of a Compare your vehicle page for a VW Golf: the most similar 25 listings within 100 km chosen automatically as removable filters, statistics cards for equipment, number of listings, average performance, average price and standing days against price, then similar listings as large cards with photos and full price history."></a>
+    <a class="shot natural zoom" href="../../assets/img/competitive-insights/concept-2.webp" data-zoom style="--ar: 1177 / 1952"><img src="../../assets/img/competitive-insights/concept-2-thumb.webp" width="289" height="480" loading="lazy" alt="A later concept of the same page: equipment and average performance side by side, three charts for number of listings, average price and standing days against price, and similar listings as a table with dealer, specs and price."></a>
+    <a class="shot natural zoom" href="../../assets/img/competitive-insights/concept-3.webp" data-zoom style="--ar: 1177 / 1952"><img src="../../assets/img/competitive-insights/concept-3-thumb.webp" width="289" height="480" loading="lazy" alt="A refined concept for a Bentley Continental GT: a vehicle summary with Edit price and Boost visibility, filters chosen from the 25 most similar listings, equipment and competitor performance, average price against mileage, year and standing days, and a table of similar listings with their price history."></a>
+  </div>
+  <figcaption class="cap">Early concepts: a separate page to compare one car, refined with dealer feedback.</figcaption>
+</figure>
+<figure class="gallery-item">
+  <div class="gallery-shots">
+    <a class="shot natural zoom" href="../../assets/img/competitive-insights/final-overview.webp" data-zoom style="--ar: 1415 / 1952"><img src="../../assets/img/competitive-insights/final-overview-thumb.webp" width="348" height="480" loading="lazy" alt="The final Your vehicles list in its Competitive analysis view: every listing with its price, price rank among competitors, price alerts, equipment it has and lacks against the competition, and performance against the competitor average, with a Price review filter."></a>
+  </div>
+  <figcaption class="cap">Your listings, each shown by how it stands in the market.</figcaption>
+</figure>
+<figure class="gallery-item">
+  <div class="gallery-shots">
+    <a class="shot natural zoom" href="../../assets/img/competitive-insights/final-analysis.webp" data-zoom style="--ar: 1179 / 1952"><img src="../../assets/img/competitive-insights/final-analysis-thumb.webp" width="290" height="480" loading="lazy" alt="The final detail panel for a BMW 530, Competitive Analysis tab: a fair-price rating, price and price rank 8 of 25, price against mileage and first registration, equipment comparison, last week’s statistics against the competitor average, and Germany-wide market development."></a>
+  </div>
+  <figcaption class="cap">One listing in detail, and how it compares to other listings.</figcaption>
+</figure>
+<figure class="gallery-item">
+  <div class="gallery-shots">
+    <a class="shot natural zoom" href="../../assets/img/competitive-insights/final-vehicles.webp" data-zoom style="--ar: 1179 / 1952"><img src="../../assets/img/competitive-insights/final-vehicles-thumb.webp" width="290" height="480" loading="lazy" alt="The final detail panel, Competing vehicles tab: the 25 most similar BMW 530s within 100 km in a table ranked by price, with marketing package, registration, mileage, standing days and price drops, and the dealer’s own listing in 8th place."></a>
+  </div>
+  <figcaption class="cap">Its direct competitors in the market.</figcaption>
+</figure>
+</div>
+<div class="gallery-nav">
+  <button type="button" class="prev" aria-label="Previous screens"></button>
+  <button type="button" class="next" aria-label="Next screens"></button>
+</div>
+</div>
+<figure class="example-fig">
+  <div class="example-shot"><img src="../../assets/img/competitive-insights/analysis-1000.webp" srcset="../../assets/img/competitive-insights/analysis-1000.webp 1000w, ../../assets/img/competitive-insights/analysis.webp 2000w" sizes="(max-width: 52rem) 100vw, 680px" width="2000" height="1915" loading="lazy" alt="The Competitive Analysis tab for a BMW 530, based on the 25 most similar BMW 530s within 100 km. A fair-price bar; price of 34,900 euros against a competitor average of 35,990 and a price rank of 8 of 25; scatter plots of price against mileage and first registration with the listing highlighted among its competitors; mileage of 69,969 against an average of 102,099 and first registration 09/2018 against 02/2017; rare features of heated seats, 18-inch alloy wheels and sports suspension, and missing leather seats."><span class="pin" style="left: 63.2%; top: 21.6%" aria-hidden="true">1</span><span class="pin" style="left: 33%; top: 71.4%" aria-hidden="true">2</span><span class="pin" style="left: 33%; top: 89.2%" aria-hidden="true">3</span><span class="pin" style="left: 17.9%; top: 26.6%" aria-hidden="true">4</span></div>
+  <div class="example">
+    <span class="typed">An example: pricing one car</span>
+    <p class="example-car">2018 BMW 530, listed at &euro;34,900</p>
+    <ol>
+      <li>Ranks 8th of the 25 most similar cars within 100&nbsp;km, &euro;1,090 below average</li>
+      <li>32,000&nbsp;km less than average, with a newer registration</li>
+      <li>Missing leather seats, but with rare extras like heated seats and sports suspension</li>
+      <li>A fair price: dealers can make the whole call at a glance</li>
+    </ol>
+  </div>
+  <figcaption class="cap">The Competitive Analysis tab for one car.</figcaption>
+</figure>
+<figure><div class="shot natural" style="--ar: 2240 / 1378">
   <video class="loop-video" muted loop playsinline preload="none" width="2240" height="1378"
     poster="../../assets/img/competitive-insights/prototype-poster-1120.webp?v=2" data-hires-poster="../../assets/img/competitive-insights/prototype-poster.webp?v=2"
     aria-label="Prototype walkthrough: from the dealer&#39;s vehicle list, a listing opens in a side panel. The Overview tab shows price, listing quality and statistics; Competitive Analysis compares price against similar cars, price versus mileage and first registration, vehicle details, last week&#39;s statistics and market development; Competing vehicles lists the closest competitors, and one opens to show its details.">
     <source src="../../assets/img/competitive-insights/prototype-1120.mp4?v=2" data-hires="../../assets/img/competitive-insights/prototype-2240.mp4?v=2" type="video/mp4">
     <source src="../../assets/img/competitive-insights/prototype-1120.webm?v=2" data-hires="../../assets/img/competitive-insights/prototype-2240.webm?v=2" type="video/webm">
   </video>
-</div><figcaption class="cap">The prototype: from a listing in the inventory to its competitors.</figcaption></figure></div>
+</div><figcaption class="cap">The prototype: from a listing in the inventory to its competitors.</figcaption></figure>
+</div></div>
   </div>
 </section>
 <section class="chapter" id="impact" aria-labelledby="impact-h">
@@ -165,11 +205,11 @@
       </div>
       <div class="body">
 <div class="facts">
-  <div class="fact"><b>8&ndash;10%</b><span>of logged-in dealers used it weekly, while every other feature in our suite of insight tools for dealers sat below 5%</span></div>
+  <div class="fact"><b>19%</b><span>of dealers with access used it weekly, more than double any other feature in our suite of insight tools for dealers</span></div>
   <div class="fact"><b>No. 1</b><span>feature in our suite of insight tools for dealers, in Germany and Italy within six months</span></div>
 </div>
 <p>We launched it as the flagship feature of our new tiered pricing system. Within six months, it was the most-used feature in our whole suite of insight tools for dealers, in both Germany and Italy.</p>
-<p>It became a core part of the value story for the tiered packages, a programme that brought in &euro;528k of upcharge revenue in Germany and &euro;241k in Italy in a single month.</p>
+<p>It became a core part of the value story for the tiered packages, a programme that brought in hundreds of thousands of euros in upcharge revenue each month across Germany and Italy.</p>
 <p>Dealers on our Dealer Council said it helped them justify pricing decisions and adjust their strategy. Sales teams saw the value too. Asked how much each feature helps convince dealers to upgrade to the top package, sales in Germany and Austria rated it at least 7 out of 10.</p>
       </div>
     </div>
@@ -180,10 +220,10 @@
     <div class="chapter-grid">
       <div>
         <span class="chapter-label">Chapter 5. What next</span>
-        <h2 id="next-h">Closing the loop</h2>
+        <h2 id="next-h">Sharpening the comparison</h2>
       </div>
       <div class="body">
-<p>Trust remained the work. Dealers still flagged comparisons that didn&rsquo;t feel like for like, such as a top-trim car against base models, and the team is following up with a new competitor model to solve it. Dealers also asked for the evidence that closes the loop: transaction and sold data, and proof that a price change turns into a sale.</p>
+<p>Trust remains the work: the more accurate the comparison, the more dealers act on it. Dealers still flag sets that don&rsquo;t feel like for like, such as a top-trim car against base models, so the team is building a new competitor model that takes trim and equipment into account, bringing each set closer to the cars a buyer would really compare.</p>
       </div>
     </div>
   </div>
@@ -207,6 +247,6 @@
     <div class="footer-row"><p class="copyright">&copy; 2026 Ali Taylor</p><nav class="footer-links" aria-label="Elsewhere"><a href="../../assets/docs/Ali-Taylor-CV.pdf">CV (PDF)</a><a href="https://www.linkedin.com/in/ali-taylor/" rel="me">LinkedIn</a></nav></div>
   </div>
 </section>
-<script src="../../assets/js/site.js?v=23ee8983" defer></script>
+<script src="../../assets/js/site.js?v=b1d38630" defer></script>
 </body>
 </html>

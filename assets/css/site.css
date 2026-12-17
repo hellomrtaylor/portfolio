@@ -549,8 +549,9 @@ figcaption.cap { font-size: 0.75rem; color: var(--muted); margin-top: 0.5rem; ma
 .cs-hero h1 { margin-bottom: 1rem; }
 .cs-hero .lede { margin: 0; max-width: 40rem; }
 .cs-meta { max-width: none; margin: 1rem 0 0; font-size: 0.875rem; line-height: 1.5rem; opacity: 0.8; }
-/* The fast track: problem, my part, key decision and result, read left to right. Each links to its chapter. */
-.summary { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)) minmax(0, 1.15fr); margin-top: round(clamp(2rem, 4vw, 2.5rem), 8px); background: var(--bg); color: var(--chocolate-100); border-radius: var(--radius-lg); overflow: hidden; }
+/* The fast track: problem, my part and result, read left to right under the hero image. Each links to its chapter. */
+.cs-summary { padding-top: round(clamp(2.5rem, 6vw, 4rem), 8px); }
+.summary { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)) minmax(0, 1.15fr); background: var(--bg); color: var(--chocolate-100); border: 1px solid var(--line); border-radius: var(--radius-lg); overflow: hidden; }
 .summary-item { display: grid; gap: 0.5rem; align-content: start; padding: 1.25rem 1.5rem 1.5rem; color: inherit; text-decoration: none; border-left: 1px solid var(--line); font-size: 0.875rem; line-height: 1.25rem; }
 .summary-item:first-child { border-left: 0; }
 .summary-item:hover .summary-text { text-decoration: underline; text-underline-offset: 3px; }
@@ -562,12 +563,9 @@ figcaption.cap { font-size: 0.75rem; color: var(--muted); margin-top: 0.5rem; ma
 .cs-hero .hero-shot { margin-top: round(clamp(2rem, 5vw, 3rem), 8px); margin-bottom: -1px; }
 .cs-hero .hero-shot .shot { border-radius: var(--radius-lg) var(--radius-lg) 0 0; aspect-ratio: 16 / 8; }
 @media (max-width: 52rem) {
-  .summary { grid-template-columns: 1fr 1fr; }
-  .summary-item:nth-child(3) { border-left: 0; }
-  .summary-item:nth-child(n+3) { border-top: 1px solid var(--line); }
   .cs-hero .hero-shot .shot { aspect-ratio: 4 / 3; }
 }
-@media (max-width: 30rem) {
+@media (max-width: 40rem) {
   .summary { grid-template-columns: 1fr; }
   .summary-item { border-left: 0; border-top: 1px solid var(--line); }
   .summary-item:first-child { border-top: 0; }
@@ -602,6 +600,18 @@ figcaption.cap { font-size: 0.75rem; color: var(--muted); margin-top: 0.5rem; ma
 .example .typed { color: var(--project-ink, var(--project, var(--muted))); font-weight: 700; letter-spacing: 1px; text-transform: uppercase; }
 .example .example-car { margin: 0; font-weight: 600; font-size: 1rem; line-height: 1.5rem; }
 .example ul { margin: 0; padding-left: 1.25rem; display: grid; gap: 0.5rem; font-size: 0.875rem; line-height: 1.5rem; color: var(--muted); }
+/* The example beside the screen it describes: numbered pins on the screenshot match the numbered points */
+.example-fig { display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr); gap: 1.5rem round(clamp(2rem, 5vw, 4rem), 8px); align-items: center; margin: 0; }
+.example-fig .example { margin-top: 0; max-width: none; }
+.example-fig .cap { grid-column: 1 / -1; }
+.example-shot { position: relative; }
+.example-shot img { width: 100%; height: auto; }
+.pin, .example ol li::before { display: grid; place-items: center; width: 1.75rem; height: 1.75rem; border-radius: 50%; background: var(--project, var(--fg)); color: var(--on-project, var(--bg)); font-size: 0.875rem; line-height: 1; font-weight: 700; }
+.pin { position: absolute; transform: translate(-50%, -50%); box-shadow: 0 0 0 3px var(--bg); }
+.example ol { margin: 0; padding: 0; list-style: none; counter-reset: pin; display: grid; gap: 0.75rem; font-size: 0.875rem; line-height: 1.5rem; color: var(--muted); }
+.example ol li { counter-increment: pin; display: grid; grid-template-columns: 1.75rem minmax(0, 1fr); gap: 0.75rem; align-items: start; }
+.example ol li::before { content: counter(pin); margin-top: -0.125rem; }
+@media (max-width: 52rem) { .example-fig { grid-template-columns: 1fr; } .pin { width: 1.25rem; height: 1.25rem; font-size: 0.75rem; box-shadow: 0 0 0 2px var(--bg); } }
 
 /* Key decision: a white panel with a thick rule in the case study's colour, spanning the
    chapter. The dilemma as a question on the left, the answer on the right */
@@ -616,7 +626,7 @@ figcaption.cap { font-size: 0.75rem; color: var(--muted); margin-top: 0.5rem; ma
 .decision-q { font-family: var(--serif); font-weight: 400; font-size: clamp(1.6rem, 1.3rem + 1.2vw, 2.2rem); line-height: 1.05; line-height: round(1.05em, 8px); margin: 0; padding-bottom: 1.5rem; border-bottom: 2px solid var(--project, var(--fg)); text-wrap: balance; color: var(--fg); }
 .decision-q em { font-style: italic; color: var(--project-ink, var(--project, var(--fg))); }
 .decision-cols { display: grid; gap: 1.5rem; align-content: start; }
-.decision p { margin: 0; max-width: none; font-size: 0.875rem; line-height: 1.5rem; }
+.decision p { margin: 0; max-width: none; }
 .figs > .decision { margin-block: round(clamp(2.5rem, 6vw, 4rem), 8px); } /* between images, it needs a little more air than the image gap */
 @media (max-width: 52rem) { .decision { grid-template-columns: 1fr; } }
 
@@ -896,3 +906,58 @@ body[class*="project-"] .brand-tabs button:hover { background: var(--project-tin
   }
   .rv:not(.rv-done) :is(main > section:not(.hero, .cs-hero), .hero > .wrap > *, .cs-hero > .wrap > *, .pager, .contact).in { opacity: 1; transform: none; }
 }
+
+/* A smaller gallery row, for a progression that supports the main visual rather than competing with it */
+.gallery.small { --gh: clamp(13rem, 22vw, 17rem); }
+/* Screens that open larger: a zoom-in cursor, and a slight lift on hover */
+.shot.zoom { display: block; cursor: zoom-in; transition: transform 0.2s ease; }
+@media (hover: hover) { .shot.zoom:hover { transform: translateY(-3px); } }
+.gallery-track.dragging .shot.zoom { cursor: grabbing; }
+
+/* Lightbox: the full screen, scrolled top to bottom, with previous, next and close */
+.lightbox { width: 100vw; height: 100dvh; max-width: none; max-height: none; margin: 0; padding: 0; border: 0; background: color-mix(in srgb, #111111 96%, transparent); color: #ffffff; overflow: auto; overscroll-behavior: contain; }
+.lightbox::backdrop { background: transparent; }
+.lightbox figure { margin: 0 auto; padding: 4.5rem max(16px, env(safe-area-inset-right, 0px)) 11rem max(16px, env(safe-area-inset-left, 0px)); width: min(100%, 60rem); }
+.lightbox img { width: 100%; height: auto; border-radius: var(--radius-lg); background: #ffffff; }
+/* the caption floats above the controls, so it stays readable however far the screen is scrolled */
+.lightbox-foot { position: fixed; z-index: 2; left: 50%; bottom: calc(1rem + env(safe-area-inset-bottom, 0px)); transform: translateX(-50%); width: min(calc(100% - 2rem), 34rem); display: grid; justify-items: center; gap: 0.75rem; }
+.lightbox-cap { margin: 0; max-width: none; padding: 0.625rem 1rem; border-radius: var(--radius-lg); background: #222222; color: #ffffff; font-size: 0.875rem; line-height: 1.25rem; text-align: center; text-wrap: balance; box-shadow: 0 4px 16px rgba(0, 0, 0, 0.4); }
+.lightbox-cap:empty { display: none; }
+.lightbox-bar { position: fixed; z-index: 2; display: flex; gap: 0.5rem; }
+.lightbox-bar.top { top: calc(1rem + env(safe-area-inset-top, 0px)); right: max(1rem, env(safe-area-inset-right, 0px)); }
+.lightbox-bar.bottom { position: static; align-items: center; padding: 0.375rem; border-radius: 999px; background: #222222; box-shadow: 0 4px 16px rgba(0, 0, 0, 0.4); }
+.lightbox button { width: 2.75rem; height: 2.75rem; border-radius: 50%; border: 0; background: #ffffff; color: #111111; cursor: pointer; display: grid; place-items: center; font: 600 1.25rem/1 var(--sans); }
+.lightbox button:disabled { opacity: 0.3; cursor: default; }
+.lightbox .count { min-width: 4rem; text-align: center; font-size: 0.875rem; color: #ffffff; }
+
+/* Six versions of the same component, side by side: the inconsistency is the point */
+.modal-grid { margin: 0; display: grid; gap: 1rem; }
+.modal-grid-items { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.5rem 1rem; align-items: center; }
+.modal-grid-items img { width: 100%; height: auto; }
+@media (max-width: 52rem) { .modal-grid-items { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+
+/* What I did: numbered cards. The first runs full width with the contribution steps beside it */
+.did-a { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; }
+.did { background: #ffffff; border-radius: var(--radius-lg); padding: round(clamp(1.25rem, 3vw, 2rem), 8px); display: grid; gap: 0.5rem; align-content: start; }
+.did h3 { font-family: var(--sans); font-size: 1.125rem; line-height: 1.5rem; font-weight: 700; margin: 0; }
+.did p { margin: 0; color: var(--muted); }
+.did-n { display: grid; place-items: center; width: 1.75rem; height: 1.75rem; border-radius: 50%; background: var(--project, var(--fg)); color: var(--on-project, var(--bg)); font-size: 0.875rem; font-weight: 700; line-height: 1; margin-bottom: 0.5rem; }
+.did.lead { grid-column: 1 / -1; grid-template-columns: minmax(0, 0.8fr) minmax(0, 2fr); grid-template-rows: auto auto 1fr; column-gap: round(clamp(1.5rem, 4vw, 3rem), 8px); }
+.did.lead .flow { grid-column: 2; grid-row: 1 / span 3; align-self: center; }
+.did.lead .flow li { background: var(--fill); grid-template-columns: minmax(0, 1fr); }
+.did.lead .flow li small { grid-column: 1; }
+@media (max-width: 52rem) {
+  .did-a, .did.lead { grid-template-columns: minmax(0, 1fr); }
+  .did.lead .flow { grid-column: 1; grid-row: auto; margin-top: 1rem; }
+}
+/* Contribution steps: all alike at rest, each takes the project colour on hover */
+.did.lead .flow li { transition: background-color 0.2s ease, color 0.2s ease, box-shadow 0.2s ease; }
+.did.lead .flow li small { transition: color 0.2s ease; }
+@media (hover: hover) {
+  [class*="project-"] .did.lead .flow li:hover { background: color-mix(in srgb, var(--project) 88%, transparent); color: var(--on-project); box-shadow: inset 0 1px 0 rgba(255,255,255,0.3), 0 10px 30px -14px color-mix(in srgb, var(--chocolate-100) 45%, transparent); }
+  [class*="project-"] .did.lead .flow li:hover small { color: inherit; opacity: 0.85; }
+}
+/* step name and detail on one line, to keep the card short */
+.did.lead .flow li { display: block; padding-block: 0.625rem; }
+.did.lead .flow li small { display: inline; margin: 0 0 0 0.375rem; }
+@media (max-width: 52rem) { .did.lead .flow li { padding-block: 0.75rem; } }

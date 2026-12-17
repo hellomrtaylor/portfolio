@@ -20,7 +20,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:ital,wght@0,400..700;1,400..700&family=Instrument+Serif:ital@0;1&display=swap">
 <script>if(!matchMedia("(prefers-reduced-motion: reduce)").matches){document.documentElement.classList.add("rv");setTimeout(function(){if(!window.__rv)document.documentElement.classList.add("rv-done")},2500)}</script>
-<link rel="stylesheet" href="../../assets/css/site.css?v=23ee8983">
+<link rel="stylesheet" href="../../assets/css/site.css?v=b1d38630">
 </head>
 <body class="project-1">
 <a class="skip" href="#main">Skip to content</a>
@@ -56,15 +56,19 @@
         <h1 class="display">Multi-Brand Design System</h1>
         <p class="lede">One design system for AutoScout24’s brands in Europe and Canada, now used by 26 teams.</p>
     <p class="cs-meta">Principal Product Designer · AutoScout24 · 2022 to now · Team: UX team and front-end engineers</p>
-    <div class="summary" role="list" aria-label="Summary">
-      <a class="summary-item" role="listitem" href="#problem"><span class="summary-label">The problem</span><span class="summary-text">With no owner, every team solved the same problems its own way, and a newly acquired brand needed the same system.</span></a>
-      <a class="summary-item" role="listitem" href="#approach"><span class="summary-label">My part</span><span class="summary-text">Led the system alongside my product work, and set up how designers and engineers contribute to it.</span></a>
-      <a class="summary-item" role="listitem" href="#decision"><span class="summary-label">Key decision</span><span class="summary-text">Let a new brand look different within the same system, with no separate library.</span></a>
-      <a class="summary-item summary-result" role="listitem" href="#results"><span class="summary-label">Result</span><b>26</b><span class="summary-text">teams designing with it in Figma, inserting 30k components a week</span></a>
-    </div>
     <div class="hero-shot"><div class="shot natural" style="--ar: 2000 / 1000">
   <img src="../../assets/img/showcar/hero.webp?v=5" srcset="../../assets/img/showcar/hero-1120.webp?v=5 1120w, ../../assets/img/showcar/hero.webp?v=5 2000w" sizes="(max-width: 76rem) 100vw, 1120px" width="2000" height="1000" alt="Showcar foundations and components: typography styles, icons, form fields with an error state, toggles, checkboxes and radio buttons, colour tokens with contrast ratings, a blue colour scale, a car card, and the same tags and buttons themed for AutoScout24 and AutoTrader.ca.">
 </div></div>
+  </div>
+</section>
+
+<section class="cs-summary" aria-label="Summary">
+  <div class="wrap">
+    <div class="summary" role="list">
+      <a class="summary-item" role="listitem" href="#problem"><span class="summary-label">The problem</span><span class="summary-text">Every team rebuilt the same components, so nothing could change at scale, and a newly acquired brand had to join the same platform.</span></a>
+      <a class="summary-item" role="listitem" href="#approach"><span class="summary-label">My part</span><span class="summary-text">Led the system and set up how designers and engineers build it together.</span></a>
+      <a class="summary-item summary-result" role="listitem" href="#results"><span class="summary-label">Result</span><b>26</b><span class="summary-text">teams designing with it in Figma, inserting 30k components a week</span></a>
+    </div>
   </div>
 </section>
 
@@ -78,26 +82,34 @@
       </div>
       <div class="body">
 <p>When I took on leading Showcar, AutoScout24's design system, it had no owner. It was a loose collection of components, and adoption across the design team and engineering was patchy.</p>
-<p>A new brand acquisition meant the company needed a system that worked across the company, and fast. I led the project alongside my product work, bringing in the wider UX team to contribute next to my own hands-on work.</p>
+<p>A new brand acquisition meant the company needed a system that worked across the company, and fast. I led the project, bringing in the wider UX team to contribute next to my own hands-on work.</p>
       </div>
     </div>
   </div>
 </section>
 <section class="chapter" id="problem" aria-labelledby="problem-h">
   <div class="wrap">
-    <div class="chapter-grid with-fig">
+    <div class="chapter-grid">
       <div>
         <span class="chapter-label">Chapter 2. The problem</span>
-        <h2 id="problem-h">Design drift, and a second brand</h2>
+        <h2 id="problem-h">Rebuilt by every team, and a second brand</h2>
       </div>
       <div class="body">
-<p>Without an owner or a shared source of truth, every team solved the same problems in its own way. Signed-off designs would appear differently in production.</p>
-<p>Additionally, a new requirement appeared: our design system had to support the newly acquired AutoTrader.ca in Canada, a company with a different brand. The acquisition only made sense if both businesses ran on one platform. To support that, the design system had to become far more complete, and it had to carry more than one brand.</p>
+<p>Without an owner, teams kept recreating the same components in their own way: we found six different modal styles in production alone. With so many copies, nothing could be changed at scale, and engineers spent their time rebuilding what already existed.</p>
+<p>Then a new requirement arrived. AutoTrader.ca, newly acquired in Canada, had to run on the same platform for the acquisition to make sense. So the system had to become complete enough for every team to build on, and flexible enough to carry more than one brand.</p>
       </div>
-      <figure class="chapter-fig"><div class="shot natural" style="--ar: 820 / 480">
-        <img src="../../assets/img/showcar/modals.webp?v=2" srcset="../../assets/img/showcar/modals-410.webp?v=2 410w, ../../assets/img/showcar/modals.webp?v=2 820w" sizes="(max-width: 52rem) 100vw, 410px" width="820" height="480" loading="lazy" alt="Six confirmation modals from production, each built differently: yellow or outlined buttons in either order, full-width or compact buttons, left-aligned or centred titles, different close icons, and a dark primary button on an onboarding dialog.">
-      </div><figcaption class="cap">The six modal styles found in production.</figcaption></figure>
     </div>
+<div class="figs-wrap"><figure class="modal-grid">
+  <div class="modal-grid-items">
+    <img src="../../assets/img/showcar/modal-1.webp" width="1056" height="508" loading="lazy" alt="A modal asking “Do you really want to delete your ad?” with a yellow Cancel button first and an outlined “Yes, delete ad” button, both compact and left-aligned.">
+    <img src="../../assets/img/showcar/modal-2.webp" width="1496" height="514" loading="lazy" alt="A modal titled “Confirmation of ad deletion” with centred text and full-width buttons: outlined Cancel on the left, yellow Delete on the right.">
+    <img src="../../assets/img/showcar/modal-3.webp" width="1136" height="330" loading="lazy" alt="A modal asking “Do you really want to delete this ad?” with no cancel option, just one full-width yellow Delete button.">
+    <img src="../../assets/img/showcar/modal-4.webp" width="936" height="426" loading="lazy" alt="A modal asking “Are you sure you want to delete this incomplete order?” in small type, with a plain text “No, do not delete” link and a red outlined “Yes, please delete” button with a bin icon.">
+    <img src="../../assets/img/showcar/modal-5.webp" width="1496" height="532" loading="lazy" alt="An onboarding modal, “Welcome to your new inventory page”, with a border instead of a shadow, an outlined “Skip introduction” button and a dark “Start my onboarding” button.">
+    <img src="../../assets/img/showcar/modal-6.webp" width="956" height="310" loading="lazy" alt="A modal asking “Do you really want to activate 6 ads?” with a large plain X to close, an outlined Cancel button and a wider yellow “Activate 6 ads” button.">
+  </div>
+  <figcaption class="cap">The six modal styles found in production, each built separately.</figcaption>
+</figure></div>
   </div>
 </section>
 <section class="chapter" id="approach" aria-labelledby="approach-h">
@@ -108,22 +120,23 @@
         <h2 id="approach-h">Built with the people who use it</h2>
       </div>
       <div class="body">
-<p>I was leading Showcar alongside my product work, so I couldn&rsquo;t build it all myself, and I didn&rsquo;t want to. A system one person owns breaks the moment they&rsquo;re busy. The bigger change was in how the organisation worked: Showcar had to become something designers and engineers across teams built together.</p>
-<ul>
-<li><strong>A way to contribute.</strong> I set up a contribution process: a dedicated Slack channel and a bi-monthly UI Guild call where designers could propose new components or changes to existing ones.</li>
-<li><strong>Components with the UX team.</strong> I worked with the UX team to design the components and write their documentation, so every addition shipped with guidance on how to use it.</li>
-<li><strong>Engineers who cared.</strong> I looked for the engineers who were passionate about the system and wanted to build it together, and made them part of the core group.</li>
-<li><strong>Tokens that match one to one.</strong> I created a token system that syncs Figma variables with the development tokens, so design and code always hold the same values. Switching brand became a change of token set rather than a redesign.</li>
-</ul>
+<p>My job was to make Showcar something the organisation built together, not something one person maintained. A system one person owns breaks the moment they&rsquo;re busy. I set the direction, the process and the quality bar, and brought designers and engineers in to build it.</p>
       </div>
     </div>
 <div class="figs-wrap"><div class="figs">
-<figure><div class="diagram bare" role="group" aria-label="How a change gets into the system"><ol class="flow numbered">
+<div class="did-a">
+<div class="did lead"><span class="did-n">1</span><h3>Set up how people contribute</h3><p>I created a contribution process: a dedicated Slack channel and a bi-monthly UI Guild call where designers could propose new components or changes to existing ones.</p>
+<ol class="flow compact">
 <li>Propose<small>A designer with a need brings it to the UI Guild or the Slack channel</small></li>
-<li class="me">Quality gate<small>The community decides: a new component, or an update to an existing one</small></li>
+<li>Quality gate<small>The community decides: a new component, or an update to an existing one</small></li>
 <li>Design and document<small>The contributor designs it and writes the documentation</small></li>
 <li>Build<small>The product development team adds it to the design system repo</small></li>
-</ol></div></figure>
+</ol>
+</div>
+<div class="did"><span class="did-n">2</span><h3>Shared the design work</h3><p>I worked with the UX team to design the components and write their documentation, so every addition shipped with guidance on how to use it.</p></div>
+<div class="did"><span class="did-n">3</span><h3>Built a core group</h3><p>I found the engineers who were passionate about the system and made them part of the group that owns it.</p></div>
+<div class="did"><span class="did-n">4</span><h3>Made design and code speak the same language</h3><p>I created a token system that syncs Figma variables with the development tokens, so design and code always hold the same values. Switching brand became a change of token set rather than a redesign.</p></div>
+</div>
 <div class="figs two">
 <figure><div class="shot natural" style="--ar: 1 / 1">
   <img src="../../assets/img/showcar/variables.webp?v=2" srcset="../../assets/img/showcar/variables-550.webp?v=2 550w, ../../assets/img/showcar/variables.webp?v=2 1100w" sizes="(max-width: 52rem) 100vw, 548px" width="1100" height="1100" loading="lazy" alt="Semantic and component tokens in Figma, with a column per brand mode (AS24, AS24-Future, ATCA). Each brand maps the same token to its own colour, for example surface brand is yellow for AS24 and red for ATCA. A menu shows the mode switcher: AS24, AS24-Future, ATCA, LM, GWAT, ATNL, AKNL and wireframe modes.">
@@ -276,6 +289,6 @@
     <div class="footer-row"><p class="copyright">&copy; 2026 Ali Taylor</p><nav class="footer-links" aria-label="Elsewhere"><a href="../../assets/docs/Ali-Taylor-CV.pdf">CV (PDF)</a><a href="https://www.linkedin.com/in/ali-taylor/" rel="me">LinkedIn</a></nav></div>
   </div>
 </section>
-<script src="../../assets/js/site.js?v=23ee8983" defer></script>
+<script src="../../assets/js/site.js?v=b1d38630" defer></script>
 </body>
 </html>
